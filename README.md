@@ -26,6 +26,20 @@
 wget -qO- https://github.com/BrainDeLook/CloudPub-OpenWRT/releases/latest/download/install.sh | sh
 ```
 
+### Установка через wget
+
+Если быстрая команда завершилась без сообщения об установке, воспользуйтесь этим способом. Он показывает ход загрузки и использует `wget` для скачивания обоих пакетов:
+
+```sh
+wget -O /tmp/cloudpub-install.sh https://github.com/BrainDeLook/CloudPub-OpenWRT/releases/latest/download/install.sh &&
+  test -s /tmp/cloudpub-install.sh &&
+  sed \
+    -e 's/if command -v uclient-fetch .*; then/if false; then/' \
+    -e 's/wget -q -O/wget -O/' \
+    /tmp/cloudpub-install.sh > /tmp/cloudpub-install-wget.sh &&
+  sh /tmp/cloudpub-install-wget.sh
+```
+
 После установки откройте **LuCI → Службы → CloudPub**, вставьте API-токен и добавьте публикации.
 
 ### Ручная установка пакетов
