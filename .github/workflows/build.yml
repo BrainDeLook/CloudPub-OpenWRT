@@ -2,14 +2,14 @@ name: Build OpenWrt packages
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, renovate/clo ]
     tags: [ 'v*' ]
   workflow_dispatch:
     inputs:
       clo_version:
         description: 'CloudPub client version'
         required: false
-        default: '3.7.937'
+        default: '3.7.937' # renovate: clo
 
 permissions:
   contents: write
@@ -23,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Validate stable release tag
         if: startsWith(github.ref, 'refs/tags/') && !contains(github.ref_name, '-beta')

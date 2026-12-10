@@ -1,0 +1,36 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "enabledManagers": ["custom.regex"],
+  "automerge": false,
+  "customDatasources": {
+    "cloudpub": {
+      "defaultRegistryUrlTemplate": "https://cloudpub.ru/docs",
+      "format": "html"
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^build\\.sh$/", "/^cloudpub/Makefile$/", "/^\\.github/workflows/build\\.yml$/"],
+      "matchStrings": [
+        "CLO_VERSION=(?:\"\\$\\{CLO_VERSION:-)?(?<currentValue>\\d+\\.\\d+\\.\\d+)",
+        "(?:^|\\n)PKG_VERSION:=(?<currentValue>\\d+\\.\\d+\\.\\d+)",
+        "default: '(?<currentValue>\\d+\\.\\d+\\.\\d+)' # renovate: clo",
+        "github\\.event\\.inputs\\.clo_version \\|\\| '(?<currentValue>\\d+\\.\\d+\\.\\d+)'"
+      ],
+      "depNameTemplate": "clo",
+      "datasourceTemplate": "custom.cloudpub",
+      "versioningTemplate": "semver"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchDatasources": ["custom.cloudpub"],
+      "matchPackageNames": ["clo"],
+      "groupName": "CloudPub client",
+      "groupSlug": "clo",
+      "separateMajorMinor": false,
+      "extractVersion": "/download/stable/clo-(?<version>\\d+\\.\\d+\\.\\d+)-stable-linux-x86_64\\.tar\\.gz$"
+    }
+  ]
+}
